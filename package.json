@@ -1,0 +1,16 @@
+{
+  "name": "aztu-sports-rfid-demo",
+  "version": "1.0.0",
+  "description": "AzTU Sports Palace RFID-based hall booking demo for thesis defence",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.3",
+    "socket.io": "^4.7.5",
+    "serialport": "^13.0.0",
+    "@serialport/parser-readline": "^13.0.0"
+  }
+}

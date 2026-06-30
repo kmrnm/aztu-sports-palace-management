@@ -1,0 +1,6 @@
+[
+  { "id": "main", "name": "Böyük oyun zalı", "type": "Basketbol / Voleybol / Mini futbol", "capacity": 80 },
+  { "id": "fitness", "name": "Fitness zalı", "type": "Fitness / Fərdi məşq", "capacity": 35 },
+  { "id": "martial", "name": "Döyüş idman zalı", "type": "Cüdo / Güləş / Karate", "capacity": 30 },
+  { "id": "table", "name": "Stolüstü tennis zonası", "type": "Stolüstü tennis", "capacity": 16 }
+]

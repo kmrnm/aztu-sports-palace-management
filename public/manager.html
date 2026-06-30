@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menecer Paneli | AzTU İdman Sarayı</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="logo">AzTU<br><span>İdarəçi</span></div>
+      <nav>
+        <a href="/">Kartla giriş</a>
+        <a class="active" href="/manager.html">Menecer paneli</a>
+      </nav>
+      <div class="note">
+        Demo login: admin / admin123<br><br>
+        Bu panel dissertasiyadakı KPI, pik saat, istifadə faizi və optimallaşdırma tövsiyələrini göstərir.
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero card">
+        <div>
+          <p class="eyebrow">Data əsaslı idarəetmə</p>
+          <h1>Rezervasiya + analitika + optimallaşdırma paneli</h1>
+          <p class="muted">Menecer rezervasiyaları idarə edir, sistem isə avtomatik istifadə səmərəliliyi göstəricilərini və qərar tövsiyələrini hesablayır.</p>
+        </div>
+        <form id="loginForm" class="login-box">
+          <input id="username" placeholder="Login" value="admin" />
+          <input id="password" type="password" placeholder="Şifrə" value="admin123" />
+          <button>Menecer kimi daxil ol</button>
+        </form>
+      </section>
+
+      <section id="managerPanel" class="hidden manager-grid">
+        <section class="card span-2">
+          <div class="section-head">
+            <div>
+              <h2>KPI Dashboard</h2>
+              <p class="muted">Bugünkü rezervasiyalar əsasında avtomatik hesablanan əməliyyat göstəriciləri.</p>
+            </div>
+            <div class="button-row">
+              <button id="seedBtn" class="secondary">Demo datanı yüklə</button>
+              <button id="clearBtn" class="secondary">Datanı təmizlə</button>
+              <button id="refreshBtn" class="secondary">Yenilə</button>
+            </div>
+          </div>
+          <div id="kpiCards" class="kpi-grid"></div>
+        </section>
+
+        <section class="card">
+          <h2>Zallar üzrə istifadə faizi</h2>
+          <p class="muted small">Dissertasiyadakı səmərəlilik yanaşmasının tətbiq daxilində canlı prototipi.</p>
+          <div id="hallBars" class="bars"></div>
+        </section>
+
+        <section class="card">
+          <h2>Pik saat heatmap</h2>
+          <p class="muted small">Slotlar üzrə yüklənmə: low / medium / high məntiqi.</p>
+          <div id="heatmap" class="heatmap"></div>
+        </section>
+
+        <section class="card span-2">
+          <h2>Avtomatik optimallaşdırma tövsiyələri</h2>
+          <p class="muted">Sistem rezervasiya datasından menecer üçün qərar dəstəyi yaradır.</p>
+          <div id="recommendations" class="recommendations"></div>
+        </section>
+
+        <section class="card span-2">
+          <div class="section-head">
+            <div>
+              <h2>Aktiv rezervasiyalar</h2>
+              <p class="muted">Rezervasiyanı başqa zala/saat aralığına keçir, check-in statusunu dəyiş və ya ləğv et.</p>
+            </div>
+          </div>
+          <div id="reservations" class="reservations"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="manager.js"></script>
+</body>
+</html>

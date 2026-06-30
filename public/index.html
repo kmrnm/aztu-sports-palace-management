@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AzTU İdman Sarayı | RFID Rezervasiya</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="logo">AzTU<br><span>İdman Sarayı</span></div>
+      <nav>
+        <a class="active" href="/">Kartla giriş</a>
+        <a href="/manager.html">Menecer paneli</a>
+      </nav>
+      <div class="note">
+        Demo məqsədi: RFID kart istifadəçini tanıyır, rezervasiya yaradır və eyni kartla check-in/gəlmədi datası toplanır.
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero card">
+        <div>
+          <p class="eyebrow">Magistr dissertasiyası üçün prototip</p>
+          <h1>RFID əsaslı data toplama və zal rezervasiya sistemi</h1>
+          <p class="muted">Kart oxunur, tələbə profili açılır, boş zallar görünür, rezervasiya yaradılır və sistem bu məlumatları dashboard KPI-lərinə çevirir.</p>
+        </div>
+        <div class="scan-box">
+          <div class="rfid-icon">▣</div>
+          <h3>RFID oxuyucu hazırdır</h3>
+          <p id="scanStatus">Kart yaxınlaşdırın və ya demo düyməsini sıxın.</p>
+          <button id="mockScanBtn">Demo: Kamran kartını oxut</button>
+        </div>
+      </section>
+
+      <section class="grid-2">
+        <div class="card profile-card">
+          <h2>Oxunan kart</h2>
+          <div id="profileEmpty" class="empty">Hələ kart oxunmayıb.</div>
+          <div id="profile" class="hidden">
+            <div class="avatar" id="avatar">KM</div>
+            <h3 id="studentName"></h3>
+            <p id="studentMeta" class="muted"></p>
+            <p class="tag" id="studentUid"></p>
+          </div>
+        </div>
+
+        <div class="card booking-card">
+          <h2>Rezervasiya et</h2>
+          <label>Məqsəd</label>
+          <input id="purpose" value="Tələbə məşqi / idman zalından istifadə" />
+          <label>Təxmini iştirakçı sayı</label>
+          <input id="expectedUsers" type="number" min="1" value="1" />
+          <p class="muted small">Aşağıdakı boş saatlardan birini seç.</p>
+          <div id="selectedSlot" class="selected-slot">Seçilmiş saat yoxdur.</div>
+          <button id="bookBtn" disabled>Rezerv et</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h2>Mənim rezervasiyalarım və check-in</h2>
+            <p class="muted">Müdafiə demosu üçün: rezervasiya yaratdıqdan sonra eyni kartı yenidən oxut, sistem avtomatik check-in edəcək.</p>
+          </div>
+        </div>
+        <div id="myReservations" class="my-reservations empty">Kart oxunandan sonra istifadəçinin rezervasiyaları burada görünəcək.</div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h2>Bugünkü boş zallar və saatlar</h2>
+            <p class="muted">Yaşıl slotlar boşdur, qırmızı slotlar artıq rezerv olunub.</p>
+          </div>
+        </div>
+        <div id="availability" class="availability"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
